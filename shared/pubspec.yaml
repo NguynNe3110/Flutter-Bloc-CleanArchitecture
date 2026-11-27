@@ -16,7 +16,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_cache_manager: 3.4.1
-  flutter_udid: 4.0.0
+  flutter_udid: 4.1.6
   injectable: 2.6.0
   intl: 0.20.2
   mime: ^2.0.0

@@ -67,7 +67,7 @@ https://user-images.githubusercontent.com/22645452/204954653-a704d380-0f6a-419d-
 
 - Flutter **3.44.1** / Dart **3.12.1** (the checked toolchain).
 - Melos **6.3.3**, pinned in the root pubspec; use `dart run melos`.
-- Android: JDK **21**, Gradle **8.14.3**, AGP **8.13.2**, Kotlin **2.3.20**,
+- Android: JDK **21**, Gradle **9.8.0**, AGP **9.0.1**, Kotlin **2.3.20**,
   compile/target SDK **36**. Install Android SDK Platform 36 through SDK Manager.
 - iOS builds require macOS, Xcode and CocoaPods compatible with your Flutter SDK.
 
@@ -78,7 +78,18 @@ and add its `bin` directory to `PATH`. Check `java -version` and `flutter doctor
 In Android Studio, choose **Settings > Build, Execution, Deployment > Build Tools
 > Gradle > Gradle JDK** and select JDK 21. If Flutter selects another Java version,
 run `flutter config --jdk-dir="C:\path\to\jdk-21"` (this changes the local Flutter
-configuration). Gradle 8.14.3 is not intended to run on Java 25.
+configuration). JDK 21 is the toolchain used to validate this base.
+
+Gradle and the Android Gradle Plugin (AGP) have separate version numbers.
+Gradle 9.8.0 requires upgrading this base's old AGP 8.13.2 because that plugin
+uses Gradle internal APIs removed in Gradle 9.6. The base uses AGP 9.0.1 with
+`android.builtInKotlin=false` and `android.newDsl=false`, the compatibility
+settings required by Flutter 3.44 and the current Android plugins. Keep these
+settings until Flutter and all plugins have migrated to built-in Kotlin and
+the new Android DSL. See the [Flutter migration guide](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin)
+and [Gradle compatibility matrix](https://docs.gradle.org/9.8.0/userguide/compatibility.html).
+`flutter_udid` is pinned to 4.1.6 to remove its old `jcenter()` repository setup
+while retaining compatibility with the legacy Kotlin bridge.
 
 From the repository root:
 
