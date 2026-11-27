@@ -1,0 +1,10 @@
+targets:
+  $default:
+    sources:
+      - $package$
+      - pubspec.yaml
+      - pubspec.lock
+      - analysis_options.yaml
+      - assets/**
+      - lib/**
+      - test/**

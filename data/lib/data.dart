@@ -2,7 +2,9 @@ library data;
 
 export 'data.dart';
 export 'src/config/data_config.dart';
+export 'src/config/supabase_config.dart';
 export 'src/di/di.dart';
+export 'src/helper/run_supabase_catching.dart';
 export 'src/repository/repository_impl.dart';
 export 'src/repository/source/api/app_api_service.dart';
 export 'src/repository/source/api/client/auth_app_server_api_client.dart';
@@ -54,8 +56,8 @@ export 'src/repository/source/api/model/api_user_response_data.dart';
 export 'src/repository/source/api/model/base/data_response.dart';
 export 'src/repository/source/api/model/base/records_response.dart';
 export 'src/repository/source/api/model/base/results_response.dart';
+export 'src/repository/source/api/model/generated/pokedex.graphql.dart';
 export 'src/repository/source/api/model/generated/pokedex_graphql.dart';
-export 'src/repository/source/api/model/generated/pokedex_graphql.graphql.dart';
 export 'src/repository/source/api/model/mock/mock_data.dart';
 export 'src/repository/source/api/refresh_token_api_service.dart';
 export 'src/repository/source/base/base_data_mapper.dart';
@@ -69,3 +71,5 @@ export 'src/repository/source/preference/mapper/preference_user_data_mapper.dart
 export 'src/repository/source/preference/model/preference_user_data.dart';
 export 'src/repository/source/shared/mapper/gender_data_mapper.dart';
 export 'src/repository/source/shared/mapper/language_code_data_mapper.dart';
+export 'src/repository/source/supabase/exception_mapper/supabase_exception_mapper.dart';
+export 'src/repository/source/supabase/service/supabase_auth_service.dart';

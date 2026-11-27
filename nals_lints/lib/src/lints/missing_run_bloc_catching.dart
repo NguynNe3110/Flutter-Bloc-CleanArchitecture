@@ -11,7 +11,7 @@ class MissingRunBlocCatching extends DartLintRule {
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     context.registry.addMethodInvocation((node) {
@@ -56,7 +56,7 @@ class MissingRunBlocCatching extends DartLintRule {
                 return false;
               }) ==
               null) {
-        reporter.reportErrorForNode(code, node);
+        reporter.atNode(node, code);
       }
     });
   }
@@ -73,8 +73,8 @@ class WrapWithRunBlocCatching extends DartFix {
     CustomLintResolver resolver,
     ChangeReporter reporter,
     CustomLintContext context,
-    AnalysisError analysisError,
-    List<AnalysisError> others,
+    Diagnostic analysisError,
+    List<Diagnostic> others,
   ) {
     context.registry.addMethodInvocation((node) {
       // The method is not impacte by this analysis error

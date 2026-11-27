@@ -6,7 +6,7 @@ part 'api_user_response_data.freezed.dart';
 part 'api_user_response_data.g.dart';
 
 @freezed
-class ApiUserResponseData with _$ApiUserResponseData {
+abstract class ApiUserResponseData with _$ApiUserResponseData {
   const factory ApiUserResponseData({
     @JsonKey(name: 'user') ApiUserData? userData,
   }) = _ApiUserResponseData;

@@ -12,7 +12,7 @@ class LinesLongerThan100Chars extends DartLintRule {
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     resolver.getLineContents((codeLine) {
@@ -21,7 +21,7 @@ class LinesLongerThan100Chars extends DartLintRule {
           !codeLine.isImportStatement &&
           !codeLine.isExportStatement &&
           !codeLine.isString) {
-        reporter.reportErrorForOffset(_code, codeLine.lineOffset, codeLine.lineLength);
+        reporter.atOffset(offset: codeLine.lineOffset, length: codeLine.lineLength, diagnosticCode: _code);
       }
     });
   }
@@ -38,8 +38,8 @@ class FormatCode extends DartFix {
     CustomLintResolver resolver,
     ChangeReporter reporter,
     CustomLintContext context,
-    AnalysisError analysisError,
-    List<AnalysisError> others,
+    Diagnostic analysisError,
+    List<Diagnostic> others,
   ) {
     final changeBuilder = reporter.createChangeBuilder(
       message: 'Format this document',

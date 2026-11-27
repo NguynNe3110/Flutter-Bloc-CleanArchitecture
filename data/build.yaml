@@ -1,19 +1,7 @@
 targets:
   $default:
-    sources:
-      - lib/**
-      - graphql/**
     builders:
-      artemis:
+      graphql_codegen:
         options:
-          generate_helpers: true
-
-          schema_mapping:
-            - schema: graphql/schema.graphql
-              queries_glob: graphql/pokedex.graphql
-              output: lib/src/repository/source/api/model/generated/pokedex_graphql.dart
-          
-          scalar_mapping:
-            - graphql_type: DateTime
-              dart_type: DateTime
-              use_custom_parser: true
+          assetsPath: lib/src/repository/source/api/graphql/**.graphql
+          outputDirectory: ../model/generated

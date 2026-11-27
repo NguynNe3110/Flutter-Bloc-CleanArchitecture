@@ -22,14 +22,16 @@ class SaveIsFirstLaunchAppUseCase
 }
 
 @freezed
-class SaveIsFirstLaunchAppInput extends BaseInput with _$SaveIsFirstLaunchAppInput {
+abstract class SaveIsFirstLaunchAppInput extends BaseInput with _$SaveIsFirstLaunchAppInput {
+  const SaveIsFirstLaunchAppInput._();
+
   const factory SaveIsFirstLaunchAppInput({
     required bool isFirstLaunchApp,
   }) = _SaveIsFirstLaunchAppInput;
 }
 
 @freezed
-class SaveIsFirstLaunchAppOutput extends BaseOutput with _$SaveIsFirstLaunchAppOutput {
+abstract class SaveIsFirstLaunchAppOutput extends BaseOutput with _$SaveIsFirstLaunchAppOutput {
   const SaveIsFirstLaunchAppOutput._();
 
   const factory SaveIsFirstLaunchAppOutput() = _SaveIsFirstLaunchAppOutput;

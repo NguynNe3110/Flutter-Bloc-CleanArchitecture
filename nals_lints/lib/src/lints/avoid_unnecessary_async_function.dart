@@ -11,7 +11,7 @@ class AvoidUnnecessaryAsyncFunction extends DartLintRule {
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     context.registry.addMethodDeclaration((node) {
@@ -22,9 +22,9 @@ class AvoidUnnecessaryAsyncFunction extends DartLintRule {
           !node.childReturnStatements.any((element) =>
               element.expression?.staticType.toString().startsWith('Future') == true)) {
         if (node.body.keyword != null) {
-          reporter.reportErrorForToken(code, node.body.keyword!);
+          reporter.atToken(node.body.keyword!, code);
         } else {
-          reporter.reportErrorForNode(code, node);
+          reporter.atNode(node, code);
         }
       }
     });
@@ -42,8 +42,8 @@ class RemoveUnnecessaryAsyncKeyWord extends DartFix {
     CustomLintResolver resolver,
     ChangeReporter reporter,
     CustomLintContext context,
-    AnalysisError analysisError,
-    List<AnalysisError> others,
+    Diagnostic analysisError,
+    List<Diagnostic> others,
   ) {
     context.registry.addMethodDeclaration((node) {
       // The method is not impacte by this analysis error

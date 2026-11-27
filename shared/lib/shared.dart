@@ -18,6 +18,7 @@ export 'src/constants/server/server_error_constants.dart';
 export 'src/constants/server/server_request_response_constants.dart';
 export 'src/constants/server/server_timeout_constants.dart';
 export 'src/constants/shared_preference_constants.dart';
+export 'src/constants/supabase/supabase_constants.dart';
 export 'src/constants/symbol_constants.dart';
 export 'src/constants/ui/device_constants.dart';
 export 'src/constants/ui/paging_constants.dart';

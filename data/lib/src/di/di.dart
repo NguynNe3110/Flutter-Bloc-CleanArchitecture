@@ -1,15 +1,29 @@
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
 import 'package:objectbox/objectbox.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared/shared.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../repository/source/database/generated/objectbox.g.dart' show getObjectBoxModel;
 import 'di.config.dart';
 
 @module
 abstract class ServiceModule {
+  @lazySingleton
+  FlutterSecureStorage get secureStorage => const FlutterSecureStorage();
+
+  @lazySingleton
+  SupabaseClient get supabaseClient {
+    if (!const SupabaseConstants().enabled) {
+      throw StateError('Enable SUPABASE_ENABLED and configure Supabase before requesting its client.');
+    }
+
+    return Supabase.instance.client;
+  }
+
   @preResolve
   Future<SharedPreferences> get prefs => SharedPreferences.getInstance();
 
@@ -24,4 +38,6 @@ abstract class ServiceModule {
 final GetIt getIt = GetIt.instance;
 
 @injectableInit
-void configureInjection() => getIt.init();
+Future<void> configureInjection() async {
+  await getIt.init();
+}

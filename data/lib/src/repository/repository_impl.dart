@@ -37,7 +37,7 @@ class RepositoryImpl implements Repository {
 
   @override
   Stream<bool> get onConnectivityChanged =>
-      Connectivity().onConnectivityChanged.map((event) => event != ConnectivityResult.none);
+      Connectivity().onConnectivityChanged.map((event) => !event.contains(ConnectivityResult.none));
 
   @override
   bool get isDarkMode => _appPreferences.isDarkMode;

@@ -25,12 +25,14 @@ class LogoutUseCase extends BaseFutureUseCase<LogoutInput, LogoutOutput> {
 }
 
 @freezed
-class LogoutInput extends BaseInput with _$LogoutInput {
+abstract class LogoutInput extends BaseInput with _$LogoutInput {
+  const LogoutInput._();
+
   const factory LogoutInput() = _LogoutUseCase;
 }
 
 @freezed
-class LogoutOutput extends BaseOutput with _$LogoutOutput {
+abstract class LogoutOutput extends BaseOutput with _$LogoutOutput {
   const LogoutOutput._();
 
   const factory LogoutOutput() = _LogoutOutput;

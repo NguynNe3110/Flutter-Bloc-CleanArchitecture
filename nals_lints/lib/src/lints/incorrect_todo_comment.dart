@@ -13,14 +13,14 @@ class IncorrectTodoComment extends DartLintRule {
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     resolver.getLineContents((codeLine) {
       if (codeLine.isEndOfLineComment) {
         if (codeLine.content.contains(RegExp(r'//\s*TODO')) &&
             !RegExp(r'^\/\/\s*TODO\(.+\):.*#\d+.*$').hasMatch(codeLine.content.trim())) {
-          reporter.reportErrorForOffset(code, codeLine.lineOffset, codeLine.lineLength);
+          reporter.atOffset(offset: codeLine.lineOffset, length: codeLine.lineLength, diagnosticCode: code);
         }
       }
     });

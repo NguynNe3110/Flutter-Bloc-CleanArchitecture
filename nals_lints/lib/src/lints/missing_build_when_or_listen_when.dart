@@ -12,7 +12,7 @@ class MissingBuildWhenOrListenWhen extends DartLintRule {
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     context.registry.addInstanceCreationExpression((node) {
@@ -25,7 +25,7 @@ class MissingBuildWhenOrListenWhen extends DartLintRule {
                       .whereType<NamedExpression>()
                       .any((element) => element.name.label.name == 'listenWhen') ==
                   false)) {
-        reporter.reportErrorForNode(code, node);
+        reporter.atNode(node, code);
       }
     });
   }
@@ -42,8 +42,8 @@ class AddBuildWhenAndListenWhen extends DartFix {
     CustomLintResolver resolver,
     ChangeReporter reporter,
     CustomLintContext context,
-    AnalysisError analysisError,
-    List<AnalysisError> others,
+    Diagnostic analysisError,
+    List<Diagnostic> others,
   ) {
     context.registry.addInstanceCreationExpression((node) {
       if (!node.sourceRange.intersects(analysisError.sourceRange) ||

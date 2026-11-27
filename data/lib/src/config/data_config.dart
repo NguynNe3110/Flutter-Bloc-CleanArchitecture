@@ -1,6 +1,7 @@
 import 'package:shared/shared.dart';
 
 import '../di/di.dart' as di;
+import 'supabase_config.dart';
 
 class DataConfig extends Config {
   DataConfig._();
@@ -12,5 +13,8 @@ class DataConfig extends Config {
   static final DataConfig _instance = DataConfig._();
 
   @override
-  Future<void> config() async => di.configureInjection();
+  Future<void> config() async {
+    await SupabaseConfig().init();
+    await di.configureInjection();
+  }
 }

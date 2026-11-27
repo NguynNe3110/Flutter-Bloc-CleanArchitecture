@@ -23,9 +23,10 @@ Flutter project using clean architecture and bloc pattern.
 1. Navigation: [auto_route](https://pub.dev/packages/auto_route)
 1. DI: [get_it](https://pub.dev/packages/get_it), [injectable](https://pub.dev/packages/injectable)
 1. REST API: [dio](https://pub.dev/packages/dio)
-1. GraphQL: [artemis](https://pub.dev/packages/artemis), [graphql_flutter](https://pub.dev/packages/graphql_flutter)
+1. Supabase: optional Auth, Database, Storage, Realtime and Edge Functions; see [setup guide](docs/SUPABASE.md).
+1. GraphQL: [graphql_codegen](https://pub.dev/packages/graphql_codegen), [graphql_flutter](https://pub.dev/packages/graphql_flutter)
 1. Database: [objectbox](https://pub.dev/packages/objectbox)
-1. Shared Preferences: [encrypted_shared_preferences](https://pub.dev/packages/encrypted_shared_preferences)
+1. Preferences: shared_preferences; REST token storage: flutter_secure_storage
 1. Data class: [freezed](https://pub.dev/packages/freezed)
 1. Lint: [dart_code_metrics](https://pub.dev/packages/dart_code_metrics), [flutter_lints](https://pub.dev/packages/flutter_lints)
 1. CI/CD: Github Actions, Bitbucket Pipelines
@@ -64,39 +65,83 @@ https://user-images.githubusercontent.com/22645452/204954653-a704d380-0f6a-419d-
 
 ### Requirements
 
-- Dart: 3.1.0
-- Flutter SDK: 3.13.1
-- Melos: 3.1.0
-- CocoaPods: 1.12.0
+- Flutter **3.44.1** / Dart **3.12.1** (the checked toolchain).
+- Melos **6.3.3**, pinned in the root pubspec; use `dart run melos`.
+- Android: JDK **21**, Gradle **8.14.3**, AGP **8.13.2**, Kotlin **2.3.20**,
+  compile/target SDK **36**. Install Android SDK Platform 36 through SDK Manager.
+- iOS builds require macOS, Xcode and CocoaPods compatible with your Flutter SDK.
 
-### Install
+### Windows setup (PowerShell)
 
-- WARN: If you already installed `melos` and `lefthook`, you could omit this step.
+Install Flutter, Android SDK and JDK 21. Set `JAVA_HOME` to your JDK 21 folder
+and add its `bin` directory to `PATH`. Check `java -version` and `flutter doctor -v`.
+In Android Studio, choose **Settings > Build, Execution, Deployment > Build Tools
+> Gradle > Gradle JDK** and select JDK 21. If Flutter selects another Java version,
+run `flutter config --jdk-dir="C:\path\to\jdk-21"` (this changes the local Flutter
+configuration). Gradle 8.14.3 is not intended to run on Java 25.
 
-- Install melos:
-    - Run `dart pub global activate melos 3.1.0`
+From the repository root:
 
-- Install lefthook (optional):
-    - Run `gem install lefthook`
-
-- Export paths:
-    - Add to `.zshrc` or `.bashrc` file
-```    
-export PATH="$PATH:<path to flutter>/flutter/bin"
-export PATH="$PATH:<path to flutter>/flutter/bin/cache/dart-sdk/bin"
-export PATH="$PATH:~/.pub-cache/bin"
-export PATH="$PATH:~/.gem/gems/lefthook-0.7.7/bin"
+```powershell
+./tools/setup.ps1
+cd app
+flutter run --flavor develop --dart-define-from-file=../env/develop.env
 ```
-    - Save file `.zshrc`
-    - Run `source ~/.zshrc`
 
-### Config and run app
+The setup script creates missing flavor environment files, installs dependencies,
+generates localization, then generates shared, domain, data and app code in order.
+It leaves existing environment files intact. Use `-SkipCodegen` only when generated
+files are already available. No global Melos installation or GNU Make is required.
 
-- cd to root folder of project
-- Run `make gen_env`
-- Run `make sync`
-- Run `lefthook install` (optional)
-- Run & Enjoy!
+Open the repository root in Android Studio and select **Debug Develop** (shared
+configuration in `.run/Debug_Develop.run.xml`). Its Android build flavor and Dart
+`FLAVOR` value both use `develop`.
+
+### macOS/Linux setup
+
+```sh
+flutter pub get
+dart pub global activate melos 6.3.3
+make gen_env
+make sync
+cd app
+flutter run --flavor develop --dart-define-from-file=../env/develop.env
+```
+
+`make sync` runs localization and code generation in dependency order. Lefthook
+is optional. The `tools/gen_env` utility can refresh the existing local IDE
+configurations after editing environment files.
+
+### Choose a data source
+
+REST and GraphQL remain available. Firebase initialization is a hook in
+`app/lib/main.dart`; configure Firebase for your own app if needed. Supabase is
+optional and disabled by default. To enable it, set `SUPABASE_ENABLED=true`,
+`SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in your flavor's environment file.
+See [Supabase setup and repository integration](docs/SUPABASE.md).
+
+### Generated files and dependency versions
+
+Generated localization, Freezed models, injectable DI, routes and ObjectBox code
+are intentionally ignored by Git. Run the setup script or `make sync` after a
+fresh clone. ObjectBox's model JSON is tracked to retain stable entity/property
+IDs. Commit `app/pubspec.lock` and the root `pubspec.lock` when dependencies
+change; these preserve the app and Melos versions used during verification.
+
+On Windows, `kotlin.incremental=false` in `app/android/gradle.properties` avoids
+Kotlin incremental-cache failures when the repository and Pub cache are on
+different drives. You may remove the workaround when both paths use one drive.
+
+Validation commands from the repository root:
+
+```sh
+dart run melos exec --flutter -- "flutter analyze --no-pub --no-fatal-infos"
+dart run melos run test
+```
+
+The demo still emits deprecation infos for some UI and URL-launching APIs; the
+analysis command above keeps those infos nonfatal. Run `dart analyze` inside
+`nals_lints/` to check the custom lint package separately.
 
 ## Upgrade Flutter
 - Update Flutter version in:

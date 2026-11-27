@@ -12,7 +12,7 @@ class PreferNamedParameters extends DartLintRule {
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     resolver.getResolvedUnitResult().then((value) =>
@@ -22,7 +22,7 @@ class PreferNamedParameters extends DartLintRule {
                 node.functionExpression.parameters?.parameters ?? <FormalParameter>[];
             if (parameters.length > 1 &&
                 parameters.where((element) => element.isNamed).length != parameters.length) {
-              reporter.reportErrorForNode(code, node.functionExpression.parameters!);
+              reporter.atNode(node.functionExpression.parameters!, code);
             }
           },
           onVisitMethodDeclaration: (MethodDeclaration node) {
@@ -31,7 +31,7 @@ class PreferNamedParameters extends DartLintRule {
                 !_isMethodDeclarationException(node) &&
                 !node.isOverrideMethod &&
                 parameters.where((element) => element.isNamed).length != parameters.length) {
-              reporter.reportErrorForNode(code, node.parameters!);
+              reporter.atNode(node.parameters!, code);
             }
           },
           onVisitConstructorDeclaration: (ConstructorDeclaration node) {
@@ -39,7 +39,7 @@ class PreferNamedParameters extends DartLintRule {
             if (parameters.length > 1 &&
                 !_isConstuctorDeclarationException(node) &&
                 parameters.where((element) => element.isNamed).length != parameters.length) {
-              reporter.reportErrorForNode(code, node.parameters);
+              reporter.atNode(node.parameters, code);
             }
           },
         )));
@@ -69,8 +69,8 @@ class ConvertToNamedParameters extends DartFix {
     CustomLintResolver resolver,
     ChangeReporter reporter,
     CustomLintContext context,
-    AnalysisError analysisError,
-    List<AnalysisError> others,
+    Diagnostic analysisError,
+    List<Diagnostic> others,
   ) {
     resolver.getResolvedUnitResult().then((value) => value.unit.visitChildren(
             RecursiveConstructorAndFunctionAndMethodDeclarationVisitor(

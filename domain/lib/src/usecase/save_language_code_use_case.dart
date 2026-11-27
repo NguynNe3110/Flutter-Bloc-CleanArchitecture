@@ -22,14 +22,16 @@ class SaveLanguageCodeUseCase
 }
 
 @freezed
-class SaveLanguageCodeInput extends BaseInput with _$SaveLanguageCodeInput {
+abstract class SaveLanguageCodeInput extends BaseInput with _$SaveLanguageCodeInput {
+  const SaveLanguageCodeInput._();
+
   const factory SaveLanguageCodeInput({
     required LanguageCode languageCode,
   }) = _SaveLanguageCodeUseCase;
 }
 
 @freezed
-class SaveLanguageCodeOutput extends BaseOutput with _$SaveLanguageCodeOutput {
+abstract class SaveLanguageCodeOutput extends BaseOutput with _$SaveLanguageCodeOutput {
   const SaveLanguageCodeOutput._();
 
   const factory SaveLanguageCodeOutput() = _SaveLanguageCodeOutput;

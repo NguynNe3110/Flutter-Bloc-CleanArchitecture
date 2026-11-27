@@ -28,6 +28,8 @@
 .flutter-plugins-dependencies
 .packages
 pubspec.lock
+!/app/pubspec.lock
+!/pubspec.lock
 .pub-cache/
 .pub/
 /build/
@@ -64,6 +66,8 @@ tools/*/*.jar
 tools/gen_text_styles/output/
 .vscode/settings.json
 env/
+*.env
+!*.env.example
 .fvm/
 *.mdb
 pubspec_overrides.yaml

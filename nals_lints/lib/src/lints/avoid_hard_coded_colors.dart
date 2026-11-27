@@ -12,7 +12,7 @@ class AvoidHardCodedColors extends DartLintRule {
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     resolver
@@ -22,61 +22,55 @@ class AvoidHardCodedColors extends DartLintRule {
                 node.argumentList.arguments.forEach((element) {
                   if (element is NamedExpression) {
                     if (_isHardCoded(element.expression.toString())) {
-                      reporter.reportErrorForNode(code, element.expression);
+                      reporter.atNode(element.expression, code);
                     }
                   } else if (_isHardCoded(element.toString())) {
-                    reporter.reportErrorForNode(code, element);
+                    reporter.atNode(element, code);
                   }
                 });
               },
               onVisitVariableDeclaration: (VariableDeclaration node) {
                 if (node.initializer != null && _isHardCoded(node.initializer.toString())) {
-                  reporter.reportErrorForNode(code, node.initializer!);
+                  reporter.atNode(node.initializer!, code);
                 }
               },
               onVisitAssignmentExpression: (AssignmentExpression node) {
                 if (_isHardCoded(node.rightHandSide.toString())) {
-                  reporter.reportErrorForNode(code, node.rightHandSide);
+                  reporter.atNode(node.rightHandSide, code);
                 }
               },
               onVisitConstructorFieldInitializer: (ConstructorFieldInitializer node) {
                 if (_isHardCoded(node.expression.toString())) {
-                  reporter.reportErrorForNode(code, node.expression);
+                  reporter.atNode(node.expression, code);
                 }
               },
               onVisitSuperConstructorInvocation: (SuperConstructorInvocation node) {
                 node.argumentList.arguments.forEach((element) {
                   if (element is NamedExpression) {
                     if (_isHardCoded(element.expression.toString())) {
-                      reporter.reportErrorForNode(code, element.expression);
+                      reporter.atNode(element.expression, code);
                     }
                   } else if (_isHardCoded(element.toString())) {
-                    reporter.reportErrorForNode(code, element);
+                    reporter.atNode(element, code);
                   }
                 });
               },
               onVisitConstructorDeclaration: (ConstructorDeclaration node) {
-                node.parameters.parameterElements.forEach((element) {
-                  if (element?.defaultValueCode != null &&
-                      _isHardCoded(element!.defaultValueCode!)) {
-                    if (element is DefaultFieldFormalParameterElementImpl) {
-                      reporter.reportErrorForNode(code, element.constantInitializer!);
-                    } else if (element is DefaultParameterElementImpl) {
-                      reporter.reportErrorForNode(code, element.constantInitializer!);
-                    } else {
-                      reporter.reportErrorForNode(code, node);
-                    }
+                for (final parameter in node.parameters.parameters.whereType<DefaultFormalParameter>()) {
+                  final value = parameter.defaultValue;
+                  if (value != null && _isHardCoded(value.toSource())) {
+                    reporter.atNode(value, code);
                   }
-                });
+                }
               },
               onVisitArgumentList: (node) {
                 node.arguments.forEach((element) {
                   if (element is NamedExpression) {
                     if (_isHardCoded(element.expression.toString())) {
-                      reporter.reportErrorForNode(code, element.expression);
+                      reporter.atNode(element.expression, code);
                     }
                   } else if (_isHardCoded(element.toString())) {
-                    reporter.reportErrorForNode(code, element);
+                    reporter.atNode(element, code);
                   }
                 });
               },

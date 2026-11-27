@@ -10,12 +10,15 @@ Map<String, String> readDartDefineFromEnv(String path, String flavor) {
   final file = File(path);
   if (!file.existsSync()) {
     file.createSync(recursive: true);
-    file.writeAsStringSync('FLAVOR=$flavor\n');
+    final template = File('.env.example');
+    file.writeAsStringSync(template.existsSync()
+        ? template.readAsStringSync().replaceFirst('FLAVOR=develop', 'FLAVOR=$flavor')
+        : 'FLAVOR=$flavor\n');
   }
 
   final lines = LineSplitter.split(file.readAsStringSync());
   final map = <String, String>{};
-  final regex = RegExp(r'(\w+)=(.*)');
+  final regex = RegExp(r'^(\w+)=(.*)$');
   lines.forEach((element) {
     final match = regex.firstMatch(element);
 

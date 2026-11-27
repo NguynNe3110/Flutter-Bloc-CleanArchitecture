@@ -1,19 +1,24 @@
 import 'dart:convert';
 
-import 'package:encrypted_shared_preferences/encrypted_shared_preferences.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/shared.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../data.dart';
 
-@LazySingleton()
+@singleton
 class AppPreferences with LogMixin {
-  AppPreferences(this._sharedPreference)
-      : _encryptedSharedPreferences = EncryptedSharedPreferences(prefs: _sharedPreference);
+  AppPreferences(this._sharedPreference, this._secureStorage);
 
   final SharedPreferences _sharedPreference;
-  final EncryptedSharedPreferences _encryptedSharedPreferences;
+  final FlutterSecureStorage _secureStorage;
+  bool _hasAccessToken = false;
+
+  @PostConstruct(preResolve: true)
+  Future<void> init() async {
+    _hasAccessToken = (await accessToken).isNotEmpty;
+  }
 
   bool get isDarkMode {
     return _sharedPreference.getBool(SharedPreferenceKeys.isDarkMode) ?? false;
@@ -31,17 +36,15 @@ class AppPreferences with LogMixin {
       _sharedPreference.getBool(SharedPreferenceKeys.isFirstLaunchApp) ?? true;
 
   Future<String> get accessToken {
-    return _encryptedSharedPreferences.getString(SharedPreferenceKeys.accessToken);
+    return _secureStorage.read(key: SharedPreferenceKeys.accessToken).then((value) => value ?? '');
   }
 
   Future<String> get refreshToken {
-    return _encryptedSharedPreferences.getString(SharedPreferenceKeys.refreshToken);
+    return _secureStorage.read(key: SharedPreferenceKeys.refreshToken).then((value) => value ?? '');
   }
 
   bool get isLoggedIn {
-    final token = _sharedPreference.getString(SharedPreferenceKeys.accessToken) ?? '';
-
-    return token.isNotEmpty;
+    return _hasAccessToken;
   }
 
   PreferenceUserData? get currentUser {
@@ -66,16 +69,17 @@ class AppPreferences with LogMixin {
   }
 
   Future<void> saveAccessToken(String token) async {
-    await _encryptedSharedPreferences.setString(
-      SharedPreferenceKeys.accessToken,
-      token,
+    await _secureStorage.write(
+      key: SharedPreferenceKeys.accessToken,
+      value: token,
     );
+    _hasAccessToken = token.isNotEmpty;
   }
 
   Future<void> saveRefreshToken(String token) async {
-    await _encryptedSharedPreferences.setString(
-      SharedPreferenceKeys.refreshToken,
-      token,
+    await _secureStorage.write(
+      key: SharedPreferenceKeys.refreshToken,
+      value: token,
     );
   }
 
@@ -100,7 +104,10 @@ class AppPreferences with LogMixin {
         _sharedPreference.remove(SharedPreferenceKeys.currentUser),
         _sharedPreference.remove(SharedPreferenceKeys.accessToken),
         _sharedPreference.remove(SharedPreferenceKeys.refreshToken),
+        _secureStorage.delete(key: SharedPreferenceKeys.accessToken),
+        _secureStorage.delete(key: SharedPreferenceKeys.refreshToken),
       ],
     );
+    _hasAccessToken = false;
   }
 }
